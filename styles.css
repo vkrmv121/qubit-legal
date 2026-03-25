@@ -66,10 +66,19 @@ a:hover {
   padding: 32px 0 48px;
 }
 
+.document-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 18px;
+}
+
 .hero,
 .document-header,
 .card,
-.document {
+.document,
+.toc-card {
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
 }
@@ -176,6 +185,17 @@ a:hover {
   padding-left: 18px;
 }
 
+.legal-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.legal-list li + li {
+  margin-top: 8px;
+}
+
 .text-link {
   display: inline-block;
   margin-top: 10px;
@@ -198,12 +218,38 @@ a:hover {
 }
 
 .document {
-  margin-top: 18px;
   background: linear-gradient(180deg, var(--surface-strong), var(--surface));
   border: 1px solid var(--border);
   border-radius: 28px;
   box-shadow: var(--shadow);
   padding: 32px;
+}
+
+.toc-card {
+  position: sticky;
+  top: 24px;
+  background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.toc-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.toc-list a {
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+.toc-list a:hover {
+  color: var(--text);
+  text-decoration: none;
 }
 
 .document section + section {
@@ -221,10 +267,19 @@ a:hover {
     padding-top: 18px;
   }
 
+  .document-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-card {
+    position: static;
+  }
+
   .hero,
   .document-header,
   .card,
-  .document {
+  .document,
+  .toc-card {
     padding: 22px;
     border-radius: 22px;
   }
